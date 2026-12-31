@@ -1,0 +1,8 @@
+{
+  "appId": "com.mahdighaffari.tehranrun",
+  "appName": "TEHRAN RUN V3",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}

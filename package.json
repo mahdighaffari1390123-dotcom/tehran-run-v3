@@ -1,0 +1,16 @@
+{
+  "name": "tehran-run-v3",
+  "version": "3.0.0",
+  "private": true,
+  "description": "TEHRAN RUN V3 mobile 3D endless runner",
+  "scripts": {
+    "build": "node -e \"console.log('Static game files are packaged by the GitHub Actions workflow.')\""
+  },
+  "dependencies": {
+    "@capacitor/android": "6.2.1",
+    "@capacitor/core": "6.2.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "6.2.1"
+  }
+}

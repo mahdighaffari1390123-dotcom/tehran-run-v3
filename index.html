@@ -111,7 +111,7 @@ function normalizeModel(model,height){
 }
 makePlayer();
 function cloneAsset(file,target,x,y,z,scale=1){
- loader.load('./'+file,g=>{const m=g.scene;normalizeModel(m,scale);m.position.x+=x;m.position.y+=y;m.position.z+=z;target.add(m);},undefined,()=>{});
+ loader.load('./'+file,g=>{const m=g.scene;normalizeModel(m,scale);m.position.x+=x;m.position.y+=y;m.position.z+=z;target.add(m);if(target===scene)decor.push(m);},undefined,err=>console.warn('Asset load failed:',file,err));
 }
 function clearDecor(){for(const o of decor){scene.remove(o)}decor.length=0;objects.forEach(o=>scene.remove(o));objects.length=0;coins.forEach(o=>scene.remove(o));coins.length=0}
 function addBuilding(x,z,side=1){
@@ -133,7 +133,7 @@ function buildZone(){
  }
  if(zone==='azadi')cloneAsset('realistic-city-building.glb',scene,0,0,-30,10);
  if(zone==='hem')cloneAsset('highway-sign.glb',scene,5,0,-20,3);
- if(zone==='bazaar'){for(let z=5;z>-100;z-=20){box(12,.25,1.1,new THREE.MeshStandardMaterial({color:0x8d5734}),0,5,z);}}
+ if(zone==='bazaar'){for(let z=5;z>-100;z-=20){const awning=box(12,.25,1.1,new THREE.MeshStandardMaterial({color:0x8d5734}),0,5,z);decor.push(awning);}}
 }
 buildZone();
 function makeObstacle(){
